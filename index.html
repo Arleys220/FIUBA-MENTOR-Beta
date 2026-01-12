@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIUBA Mentor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- ESTILOS PERSONALIZADOS PARA IMITAR TU IMAGEN --- */
+        
+        /* 1. Fondo general muy limpio */
+        body {
+            background-color: #fcfcfc; /* Un blanco casi gris, muy sutil */
+        }
+
+        /* 2. El truco Masonry (Pinterest) para las columnas desiguales */
+        .masonry-wrapper {
+            column-count: 4; /* 4 Columnas como en la imagen */
+            column-gap: 1.5rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* 3. Estética "Soft UI" (Bordes redondeados y sombras suaves) */
+        .card {
+            border-radius: 12px; /* Curva las esquinas */
+            border: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            transition: transform 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px); /* Efecto de flotar al pasar el mouse */
+        }
+        
+        /* Ajuste de la foto de perfil redonda pequeña dentro de la card */
+        .author-avatar {
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Responsividad para el Masonry */
+        @media (max-width: 1024px) { .masonry-wrapper { column-count: 3; } }
+        @media (max-width: 768px) { .masonry-wrapper { column-count: 2; } }
+        @media (max-width: 480px) { .masonry-wrapper { column-count: 1; } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar is-spaced" role="navigation" aria-label="main navigation" style="background: transparent;">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item is-size-4 has-text-weight-bold has-text-grey-dark" href="#">
+                    FIUBA Mentor
+                </a>
+            </div>
+
+            <div class="navbar-menu">
+                <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+                    <a class="navbar-item has-text-weight-medium">Inicio</a>
+                    <a class="navbar-item has-text-weight-medium">Materias</a>
+                    <a class="navbar-item has-text-weight-medium">Comunidad</a>
+                </div>
+
+                <div class="navbar-end">
+                    <div class="buttons">
+                        <a class="button is-text has-text-grey">Log In</a>
+                        <a class="button is-link is-rounded has-text-weight-bold" style="background-color: #3e8ed0;">
+                            Sign Up
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="columns is-vcentered">
+                <div class="column is-5">
+                    <p class="has-text-info has-text-weight-bold mb-2 is-size-7 is-uppercase">Educación Colaborativa</p>
+                    <h1 class="title is-size-1 has-text-weight-bold has-text-grey-darker">
+                        Donde el conocimiento genera Aura.
+                    </h1>
+                    <p class="subtitle is-size-5 has-text-grey mt-4" style="line-height: 1.6;">
+                        Encontrá mentores en la FIUBA, resolvé tus dudas y ganá reputación ayudando a otros compañeros.
+                    </p>
+                    <button class="button is-link is-medium is-rounded mt-4 px-6">
+                        Empezar Ahora
+                    </button>
+                </div>
+                <div class="column is-7">
+                    <figure class="image is-2by1">
+                        <img src="https://placehold.co/800x400/3e8ed0/ffffff?text=Ilustracion+FIUBA+Mentor" alt="Hero Image" style="border-radius: 20px;">
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="masonry-wrapper" id="grid-tarjetas">
+                </div>
+        </div>
+    </section>
+
+    <script>
+        // Datos simulados (Fijate que tienen 'imagen' para que se vea como tu diseño)
+        const publicaciones = [
+            {
+                materia: "Análisis II",
+                profesor: "María G.",
+                titulo: "Clases de apoyo integrales",
+                desc: "Repasamos todos los temas de la guía práctica.",
+                img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=60", // Foto Mujer
+                avatar: "https://randomuser.me/api/portraits/women/44.jpg"
+            },
+            {
+                materia: "Álgebra II",
+                profesor: "Juan P.",
+                titulo: "Espacios Vectoriales",
+                desc: "Te explico lo que no entendiste en la teórica. Vamos directo a los ejercicios de parcial.",
+                img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=60", // Foto Hombre
+                avatar: "https://randomuser.me/api/portraits/men/32.jpg"
+            },
+            {
+                materia: "Física I",
+                profesor: "Carlos T.",
+                titulo: "Mecánica Clásica",
+                desc: "Resolución de problemas de cinemática y dinámica.",
+                img: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=500&auto=format&fit=crop&q=60", // Reunión
+                avatar: "https://randomuser.me/api/portraits/men/85.jpg"
+            },
+            {
+                materia: "Algoritmos I",
+                profesor: "Sofia L.",
+                titulo: "C y Memoria Dinámica",
+                desc: "Si tenés miedo a los punteros, vení que los dominamos.",
+                img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500&auto=format&fit=crop&q=60", // Mujer Tech
+                avatar: "https://randomuser.me/api/portraits/women/65.jpg"
+            },
+            {
+                materia: "Química",
+                profesor: "Pedro A.",
+                titulo: "Termodinámica",
+                desc: "Preparación intensiva para final. Resúmenes propios.",
+                img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&auto=format&fit=crop&q=60", // Grupo
+                avatar: "https://randomuser.me/api/portraits/men/11.jpg"
+            }
+        ];
+
+        const grid = document.getElementById('grid-tarjetas');
+
+        publicaciones.forEach(pub => {
+            const cardHTML = `
+                <div class="masonry-item">
+                    <div class="card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="${pub.img}" alt="Imagen clase" style="object-fit: cover;">
+                            </figure>
+                        </div>
+                        
+                        <div class="card-content">
+                            <p class="is-size-7 has-text-weight-bold has-text-info is-uppercase mb-1">${pub.materia}</p>
+                            <p class="title is-5 has-text-weight-bold mb-2">${pub.titulo}</p>
+                            <p class="content is-size-6 has-text-grey mb-4">
+                                ${pub.desc}
+                            </p>
+
+                            <div class="media is-vcentered border-top pt-3" style="border-top: 1px solid #eee;">
+                                <div class="media-left">
+                                    <figure class="image is-32x32">
+                                        <img class="author-avatar" src="${pub.avatar}" alt="Avatar">
+                                    </figure>
+                                </div>
+                                <div class="media-content">
+                                    <p class="is-size-7 has-text-weight-semibold has-text-dark">${pub.profesor}</p>
+                                </div>
+                                <div class="media-right">
+                                    <span class="tag is-light is-rounded is-small">Aura +10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += cardHTML;
+        });
+    </script>
+</body>
+</html>
